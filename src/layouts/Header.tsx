@@ -8,10 +8,14 @@ export function Header() {
   const { openSearch, menuOpen, toggleMenu, closeMenu } = useUIStore();
   const [industriesOpen, setIndustriesOpen] = useState(false);
   const industriesMenuRef = useRef<HTMLDivElement>(null);
+  const mobileIndustriesMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
-      if (!industriesMenuRef.current?.contains(event.target as Node)) setIndustriesOpen(false);
+      const target = event.target as Node;
+      const insideDesktopMenu = industriesMenuRef.current?.contains(target);
+      const insideMobileMenu = mobileIndustriesMenuRef.current?.contains(target);
+      if (!insideDesktopMenu && !insideMobileMenu) setIndustriesOpen(false);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIndustriesOpen(false);
@@ -64,7 +68,7 @@ export function Header() {
         <div className="border-t border-forest-900/10 bg-white p-4 xl:hidden">
           <nav className="container-shell grid gap-2">
             {corporateNav.map(([label, href]) => label === "Our Industries" ? (
-              <div key={href} className="rounded-lg border border-forest-900/10">
+              <div key={href} ref={mobileIndustriesMenuRef} className="rounded-lg border border-forest-900/10">
                 <div className="flex items-center justify-between"><NavLink to={href} onClick={closeMenu} className="flex-1 rounded-lg px-4 py-3 text-sm font-extrabold text-charcoal hover:bg-forest-50">{label}</NavLink><button type="button" aria-label="Toggle industry links" aria-expanded={industriesOpen} onClick={() => setIndustriesOpen((open) => !open)} className="grid h-11 w-11 place-items-center"><ChevronDown className={`h-4 w-4 transition-transform ${industriesOpen ? "rotate-180" : ""}`} /></button></div>
                 {industriesOpen ? <div className="grid gap-1 border-t border-forest-900/10 p-2">{industries.map((industry) => <Link key={industry.slug} to={`/industries/${industry.slug}`} onClick={closeMenu} className="rounded-md px-3 py-2 text-sm font-bold text-charcoal/75 hover:bg-forest-50">{industry.shortName}</Link>)}</div> : null}
               </div>
