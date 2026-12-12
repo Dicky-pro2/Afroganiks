@@ -1,12 +1,16 @@
-import { BarChart3, BookOpenText, CheckCircle2, FileText, ImagePlus, LayoutDashboard, PackagePlus, Pencil, Plus, Receipt, Save, ShoppingBag, Trash2, UsersRound, type LucideIcon } from "lucide-react";
+import { BarChart3, BookOpenText, CheckCircle2, FileText, ImagePlus, LayoutDashboard, LockKeyhole, LogOut, PackagePlus, Pencil, Plus, Receipt, Save, ShoppingBag, Trash2, UsersRound, type LucideIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { corporateProducts, industries, type ProductStatus } from "../data/corporate";
 import { adminSales, adminWriteUps, formatAdminCurrency, type AdminWriteUp } from "../data/admin";
 import { Button } from "../components/ui/Button";
 import { cn } from "../lib/utils";
 
 type AdminTab = "overview" | "products" | "sales" | "writeups";
+
+const demoAdminEmail = "owner@afroganiks.demo";
+const demoAdminPassword = "demo1234";
 
 const tabs: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -15,7 +19,8 @@ const tabs: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "writeups", label: "Write-ups", icon: BookOpenText },
 ];
 
-export function AdminPage() {
+function AdminDashboard() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [products, setProducts] = useState(corporateProducts);
   const [writeUps, setWriteUps] = useState(adminWriteUps);
@@ -52,7 +57,7 @@ export function AdminPage() {
 
   return <div className="min-h-[calc(100vh-5rem)] bg-[#f5f4ef]">
     <div className="container-shell py-8">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Owner workspace</p><h1 className="mt-2 font-serif text-4xl font-semibold text-charcoal">Admin Dashboard</h1><p className="mt-2 text-sm text-charcoal/65">Manage products, review sales, and prepare company write-ups.</p></div><span className="rounded-full bg-white px-3 py-2 text-xs font-extrabold text-charcoal/55">Frontend admin preview</span></div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Owner workspace</p><h1 className="mt-2 font-serif text-4xl font-semibold text-charcoal">Admin Dashboard</h1><p className="mt-2 text-sm text-charcoal/65">Manage products, review sales, and prepare company write-ups.</p></div><div className="flex items-center gap-2"><span className="rounded-full bg-white px-3 py-2 text-xs font-extrabold text-charcoal/55">Frontend admin preview</span><button type="button" onClick={() => { sessionStorage.removeItem("afroganiks-demo-admin"); window.location.assign("/admin"); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-forest-900/10 bg-white px-3 text-xs font-extrabold text-charcoal/70 hover:bg-forest-50"><LogOut className="h-4 w-4" /> Log out</button></div></div>
       <div className="mt-8 grid gap-6 lg:grid-cols-[220px_1fr]">
         <aside className="h-fit rounded-xl border border-forest-900/10 bg-white p-2 shadow-sm"><nav className="grid gap-1">{tabs.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => setActiveTab(id)} className={cn("flex items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-extrabold transition", activeTab === id ? "bg-forest-800 text-white" : "text-charcoal/70 hover:bg-forest-50 hover:text-forest-900")}><Icon className="h-4 w-4" />{label}</button>)}</nav><div className="mt-5 border-t border-forest-900/10 p-3 text-xs leading-5 text-charcoal/55">Connect this workspace to authentication and a backend before giving it to the site owner.</div></aside>
         <main className="min-w-0">
@@ -65,6 +70,29 @@ export function AdminPage() {
       </div>
     </div>
   </div>;
+}
+
+function AdminLoginPanel({ onLogin }: { onLogin: () => void }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (email.trim().toLowerCase() === demoAdminEmail && password === demoAdminPassword) {
+      sessionStorage.setItem("afroganiks-demo-admin", "true");
+      onLogin();
+      return;
+    }
+    setError("Use the demo credentials shown below.");
+  };
+
+  return <main className="grid min-h-[calc(100vh-5rem)] place-items-center bg-[#f5f4ef] px-4 py-12"><motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md rounded-2xl border border-forest-900/10 bg-white p-7 shadow-soft"><div className="text-center"><div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-forest-50 text-forest-800"><LockKeyhole className="h-6 w-6" /></div><p className="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Owner workspace</p><h1 className="mt-2 font-serif text-4xl font-semibold">Admin Login</h1><p className="mt-3 text-sm leading-6 text-charcoal/65">Log in before opening the Afroganiks admin dashboard.</p></div><form onSubmit={handleSubmit} className="mt-7 grid gap-4"><label className="grid gap-2 text-sm font-extrabold">Email<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="min-h-12 rounded-lg border border-forest-900/10 px-3 font-normal outline-none focus:border-forest-700" /></label><label className="grid gap-2 text-sm font-extrabold">Password<input type="password" required value={password} onChange={(event) => setPassword(event.target.value)} className="min-h-12 rounded-lg border border-forest-900/10 px-3 font-normal outline-none focus:border-forest-700" /></label>{error ? <p className="rounded-lg bg-red-50 p-3 text-sm font-bold text-red-700">{error}</p> : null}<Button type="submit" className="w-full">Log In</Button></form><div className="mt-6 rounded-lg bg-forest-50 p-4 text-sm leading-6 text-forest-900"><strong className="block">Demo credentials</strong><span className="mt-1 block">Email: {demoAdminEmail}</span><span className="block">Password: {demoAdminPassword}</span></div><p className="mt-5 text-center text-xs leading-5 text-charcoal/50">Demo only. This is not production authentication and does not protect real data.</p></motion.section></main>;
+}
+
+export function AdminPage() {
+  const [authenticated, setAuthenticated] = useState(() => sessionStorage.getItem("afroganiks-demo-admin") === "true");
+  return authenticated ? <AdminDashboard /> : <AdminLoginPanel onLogin={() => setAuthenticated(true)} />;
 }
 
 function Overview({ totalSales, productCount, writeUpCount, onProducts, onWriteUps }: { totalSales: number; productCount: number; writeUpCount: number; onProducts: () => void; onWriteUps: () => void }) {
