@@ -1,52 +1,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { Breadcrumbs } from "../components/corporate/Breadcrumbs";
 import { Button } from "../components/ui/Button";
 
 const schema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().min(7),
-  subject: z.string().min(3),
-  message: z.string().min(10),
+  name: z.string().min(2), organisation: z.string().min(2), email: z.string().email(), telephone: z.string().min(7), enquiryType: z.string().min(2), subject: z.string().min(3), message: z.string().min(10), consent: z.literal(true),
 });
-
 type ContactForm = z.infer<typeof schema>;
 
 export function ContactPage() {
   const { register, handleSubmit, formState: { errors, isSubmitSuccessful } } = useForm<ContactForm>({ resolver: zodResolver(schema) });
-
-  return (
-    <section className="container-shell py-12">
-      <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Contact</p>
-          <h1 className="mt-3 font-serif text-5xl font-semibold">Talk to AfrOganiks</h1>
-          <p className="mt-4 text-sm leading-7 text-charcoal/70">Send a message or use the official phone and email details.</p>
-          <div className="mt-8 grid gap-4 text-sm">
-            <span className="flex gap-3"><Phone className="h-5 w-5 text-forest-800" /> +234 810 705 7055</span>
-            <span className="flex gap-3"><Mail className="h-5 w-5 text-forest-800" /> hello@afroganiks.com</span>
-            <span className="flex gap-3"><MapPin className="h-5 w-5 text-forest-800" /> Orogwe, Owerri, Imo State, Nigeria</span>
-          </div>
-        </div>
-        <form onSubmit={handleSubmit(() => undefined)} className="grid gap-4 rounded-2xl border border-forest-900/10 bg-white p-5 shadow-sm">
-          {(["name", "email", "phone", "subject"] as const).map((field) => (
-            <label key={field} className="grid gap-2 text-sm font-extrabold capitalize">
-              {field}
-              <input {...register(field)} className="min-h-12 rounded-lg border border-forest-900/10 px-3 font-normal outline-none focus:border-forest-700" />
-              {errors[field] ? <span className="text-xs text-red-700">Please enter a valid {field}.</span> : null}
-            </label>
-          ))}
-          <label className="grid gap-2 text-sm font-extrabold">
-            Message
-            <textarea {...register("message")} rows={5} className="rounded-lg border border-forest-900/10 p-3 font-normal outline-none focus:border-forest-700" />
-            {errors.message ? <span className="text-xs text-red-700">Please enter a message.</span> : null}
-          </label>
-          {isSubmitSuccessful ? <p className="rounded-lg bg-forest-50 p-3 text-sm font-bold text-forest-800">Message validated. Connect an API endpoint to send it.</p> : null}
-          <Button type="submit">Send Message</Button>
-        </form>
-      </div>
-    </section>
-  );
+  return <><Breadcrumbs current="Contact" /><section className="container-shell grid gap-10 py-12 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Contact Afroganiks</p><h1 className="mt-3 font-serif text-5xl font-semibold">Let's build industrial value together.</h1><p className="mt-5 text-base leading-8 text-charcoal/70">Whether you are a customer, distributor, supplier, researcher, institutional partner or investor, we welcome a conversation about how we can work together.</p><div className="mt-8 grid gap-4 text-sm text-charcoal/75"><span className="flex gap-3"><MapPin className="h-5 w-5 text-forest-800" /> No. 1 Afroganiks Avenue, Chevron Road, Orogwe, Owerri, Imo State, Nigeria.</span><span className="flex gap-3"><Mail className="h-5 w-5 text-forest-800" /> Official email and telephone details will be inserted and verified before publication.</span></div></div><form onSubmit={handleSubmit(() => undefined)} className="grid gap-4 rounded-2xl border border-forest-900/10 bg-white p-6 shadow-sm"><div className="grid gap-4 sm:grid-cols-2">{(["name", "organisation", "email", "telephone"] as const).map((field) => <label key={field} className="grid gap-2 text-sm font-extrabold capitalize">{field}<input {...register(field)} className="min-h-11 rounded-lg border border-forest-900/10 px-3 font-normal" />{errors[field] ? <span className="text-xs text-red-700">Please enter a valid value.</span> : null}</label>)}</div><label className="grid gap-2 text-sm font-extrabold">Enquiry type<select {...register("enquiryType")} className="min-h-11 rounded-lg border border-forest-900/10 px-3 font-normal"><option value="">Select an enquiry type</option><option>Product enquiry</option><option>Distribution enquiry</option><option>Manufacturing enquiry</option><option>Research partnership</option><option>Supplier or feedstock partnership</option><option>Investment or industrial partnership</option><option>Careers and training</option></select>{errors.enquiryType ? <span className="text-xs text-red-700">Please choose an enquiry type.</span> : null}</label><label className="grid gap-2 text-sm font-extrabold">Subject<input {...register("subject")} className="min-h-11 rounded-lg border border-forest-900/10 px-3 font-normal" />{errors.subject ? <span className="text-xs text-red-700">Please enter a subject.</span> : null}</label><label className="grid gap-2 text-sm font-extrabold">Message<textarea {...register("message")} rows={5} className="rounded-lg border border-forest-900/10 p-3 font-normal" />{errors.message ? <span className="text-xs text-red-700">Please enter a message.</span> : null}</label><label className="flex gap-3 text-sm leading-6 text-charcoal/70"><input type="checkbox" {...register("consent")} className="mt-1" />I consent to being contacted about this enquiry and understand that the production form must connect to a monitored company inbox or CRM.</label>{errors.consent ? <span className="text-xs text-red-700">Consent is required.</span> : null}{isSubmitSuccessful ? <p className="rounded-lg bg-forest-50 p-3 text-sm font-bold text-forest-800">The form is valid. Backend routing, spam protection and the privacy notice must be connected before publication.</p> : null}<Button type="submit">Submit Enquiry</Button></form></section></>;
 }

@@ -1,76 +1,75 @@
-import { Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
-import { useCartStore } from "../stores/cart";
+import { useEffect, useRef, useState } from "react";
 import { useUIStore } from "../stores/ui";
-
-const nav = [
-  ["Home", "/"],
-  ["Products", "/products"],
-  ["Treatments", "/treatments"],
-  ["About Us", "/about"],
-  ["Distributors", "/distributors"],
-  ["Gallery", "/gallery"],
-  ["Resources", "/faqs"],
-];
+import { corporateNav, industries } from "../data/corporate";
 
 export function Header() {
-  const cartCount = useCartStore((state) => state.items.reduce((total, item) => total + item.quantity, 0));
-  const openCart = useCartStore((state) => state.openCart);
   const { openSearch, menuOpen, toggleMenu, closeMenu } = useUIStore();
+  const [industriesOpen, setIndustriesOpen] = useState(false);
+  const industriesMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!industriesMenuRef.current?.contains(event.target as Node)) setIndustriesOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIndustriesOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-white/90 backdrop-blur-xl">
       <div className="bg-forest-900 text-white">
-        <div className="container-shell flex h-8 items-center justify-between text-[11px] font-bold">
-          <span>100% Natural</span>
-          <span>NAFDAC Approved</span>
-          <span className="hidden sm:inline">Clinically Tested</span>
-          <span className="hidden md:inline">Need help? Call us: +234 810 705 7055</span>
+        <div className="container-shell flex min-h-8 items-center justify-between gap-4 text-[11px] font-bold">
+          <span>Transforming African Resources</span>
+          <span className="hidden sm:inline">Engineering Industrial Value</span>
+          <span className="hidden md:inline">Manufacturing for the World</span>
         </div>
       </div>
       <div className="container-shell flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="font-serif text-2xl font-semibold text-forest-900" onClick={closeMenu}>
-          AfrOganiks
+        <Link to="/" className="shrink-0" onClick={closeMenu}>
+          <span className="block font-serif text-2xl font-semibold tracking-tight text-forest-900">Afroganiks</span>
+          <span className="block text-[9px] font-extrabold uppercase tracking-[0.18em] text-gold">Industries Limited</span>
         </Link>
-        <nav className="hidden items-center gap-6 lg:flex">
-          {nav.map(([label, href]) => (
-            <NavLink
-              key={href}
-              to={href}
-              className={({ isActive }) =>
-                `text-sm font-extrabold transition ${isActive ? "text-forest-800" : "text-charcoal/75 hover:text-forest-800"}`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+        <nav className="hidden items-center gap-5 xl:flex">
+          {corporateNav.slice(0, 6).map(([label, href]) => label === "Our Industries" ? (
+            <div key={href} ref={industriesMenuRef} className="group relative" onMouseEnter={() => setIndustriesOpen(true)}>
+              <button type="button" aria-haspopup="true" aria-expanded={industriesOpen} onClick={() => setIndustriesOpen((open) => !open)} className="inline-flex items-center gap-1 text-xs font-extrabold text-charcoal/75 hover:text-forest-800">
+                {label}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${industriesOpen ? "rotate-180" : ""}`} />
+              </button>
+              <div className={`${industriesOpen ? "visible opacity-100" : "invisible opacity-0 group-hover:visible group-hover:opacity-100"} absolute left-0 top-full mt-5 w-[560px] rounded-xl border border-forest-900/10 bg-white p-4 shadow-lift transition`}>
+                <div className="grid grid-cols-2 gap-2">{industries.map((industry) => <Link key={industry.slug} to={`/industries/${industry.slug}`} onClick={() => setIndustriesOpen(false)} className="rounded-lg p-3 hover:bg-forest-50"><strong className="block text-sm text-forest-900">{industry.shortName}</strong><span className="mt-1 block text-xs leading-5 text-charcoal/60">{industry.headline}</span></Link>)}</div>
+              </div>
+            </div>
+          ) : <NavLink key={href} to={href} className={({ isActive }) => `text-xs font-extrabold ${isActive ? "text-forest-800" : "text-charcoal/75 hover:text-forest-800"}`}>{label}</NavLink>)}
         </nav>
         <div className="flex items-center gap-1">
           <button aria-label="Search products" onClick={openSearch} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50">
             <Search className="h-5 w-5" />
           </button>
-          <Link aria-label="Account" to="/account" className="hidden h-10 w-10 place-items-center rounded-lg hover:bg-forest-50 sm:grid">
-            <UserRound className="h-5 w-5" />
-          </Link>
-          <button aria-label="Open cart" onClick={openCart} className="relative grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50">
-            <ShoppingBag className="h-5 w-5" />
-            {cartCount ? <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-forest-800 px-1 text-[10px] font-extrabold text-white">{cartCount}</span> : null}
-          </button>
-          <Link to="/products" className="ml-2 hidden rounded-lg bg-forest-800 px-5 py-2.5 text-sm font-extrabold text-white shadow-soft hover:bg-forest-700 lg:inline-flex">
-            Shop Now
-          </Link>
-          <button aria-label="Open menu" onClick={toggleMenu} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50 lg:hidden">
+          <Link to="/contact" className="ml-2 hidden rounded-lg bg-forest-800 px-5 py-3 text-xs font-extrabold text-white hover:bg-forest-700 lg:inline-flex">Contact Us</Link>
+          <button aria-label="Toggle menu" onClick={toggleMenu} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50 xl:hidden">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
       {menuOpen ? (
-        <div className="border-t border-forest-900/10 bg-white p-4 lg:hidden">
+        <div className="border-t border-forest-900/10 bg-white p-4 xl:hidden">
           <nav className="container-shell grid gap-2">
-            {nav.map(([label, href]) => (
-              <NavLink key={href} to={href} onClick={closeMenu} className="rounded-lg px-4 py-3 text-sm font-extrabold text-charcoal hover:bg-forest-50">
-                {label}
-              </NavLink>
+            {corporateNav.map(([label, href]) => label === "Our Industries" ? (
+              <div key={href} className="rounded-lg border border-forest-900/10">
+                <div className="flex items-center justify-between"><NavLink to={href} onClick={closeMenu} className="flex-1 rounded-lg px-4 py-3 text-sm font-extrabold text-charcoal hover:bg-forest-50">{label}</NavLink><button type="button" aria-label="Toggle industry links" aria-expanded={industriesOpen} onClick={() => setIndustriesOpen((open) => !open)} className="grid h-11 w-11 place-items-center"><ChevronDown className={`h-4 w-4 transition-transform ${industriesOpen ? "rotate-180" : ""}`} /></button></div>
+                {industriesOpen ? <div className="grid gap-1 border-t border-forest-900/10 p-2">{industries.map((industry) => <Link key={industry.slug} to={`/industries/${industry.slug}`} onClick={closeMenu} className="rounded-md px-3 py-2 text-sm font-bold text-charcoal/75 hover:bg-forest-50">{industry.shortName}</Link>)}</div> : null}
+              </div>
+            ) : (
+              <NavLink key={href} to={href} onClick={closeMenu} className="rounded-lg px-4 py-3 text-sm font-extrabold text-charcoal hover:bg-forest-50">{label}</NavLink>
             ))}
           </nav>
         </div>

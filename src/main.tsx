@@ -5,16 +5,9 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
 import { AppLayout } from "./layouts/AppLayout";
 import { HomePage } from "./pages/HomePage";
-import { ProductsPage } from "./pages/ProductsPage";
-import { ProductDetailPage } from "./pages/ProductDetailPage";
-import { TreatmentsPage } from "./pages/TreatmentsPage";
-import { DistributorsPage } from "./pages/DistributorsPage";
-import { AboutPage } from "./pages/AboutPage";
-import { GalleryPage } from "./pages/GalleryPage";
-import { FaqPage } from "./pages/FaqPage";
+import { AboutCorporatePage, CorporateProductPage, CorporateProductsPage, IndustriesPage, IndustryPage, InfoPage, InsightPage, InsightsPage, ManufacturingPage } from "./pages/CorporatePages";
 import { ContactPage } from "./pages/ContactPage";
-import { CheckoutPage } from "./pages/CheckoutPage";
-import { AccountPage } from "./pages/AccountPage";
+import { AdminPage } from "./pages/AdminPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 const queryClient = new QueryClient({
@@ -30,16 +23,21 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { path: "/", element: <HomePage /> },
-      { path: "/products", element: <ProductsPage /> },
-      { path: "/products/:slug", element: <ProductDetailPage /> },
-      { path: "/treatments", element: <TreatmentsPage /> },
-      { path: "/about", element: <AboutPage /> },
-      { path: "/distributors", element: <DistributorsPage /> },
-      { path: "/gallery", element: <GalleryPage /> },
-      { path: "/faqs", element: <FaqPage /> },
+      { path: "/about", element: <AboutCorporatePage /> },
+      { path: "/industries", element: <IndustriesPage /> },
+      { path: "/industries/:slug", element: <IndustryPage /> },
+      { path: "/products", element: <CorporateProductsPage /> },
+      { path: "/products/:slug", element: <CorporateProductPage /> },
+      { path: "/manufacturing", element: <ManufacturingPage /> },
+      { path: "/research", element: <InfoPage kind="research" /> },
+      { path: "/quality", element: <InfoPage kind="quality" /> },
+      { path: "/sustainability", element: <InfoPage kind="sustainability" /> },
+      { path: "/partnerships", element: <InfoPage kind="partnerships" /> },
+      { path: "/careers", element: <InfoPage kind="careers" /> },
+      { path: "/insights", element: <InsightsPage /> },
+      { path: "/insights/:slug", element: <InsightPage /> },
       { path: "/contact", element: <ContactPage /> },
-      { path: "/checkout", element: <CheckoutPage /> },
-      { path: "/account", element: <AccountPage /> },
+      { path: "/admin", element: <AdminPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

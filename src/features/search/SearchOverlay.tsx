@@ -2,7 +2,7 @@ import { Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { products, wellnessTiles } from "../../data/catalog";
+import { corporateProducts, industries } from "../../data/corporate";
 import { useUIStore } from "../../stores/ui";
 
 export function SearchOverlay() {
@@ -10,9 +10,9 @@ export function SearchOverlay() {
   const [query, setQuery] = useState("");
   const results = useMemo(() => {
     const value = query.trim().toLowerCase();
-    if (!value) return products.slice(0, 4);
-    return products.filter((product) =>
-      [product.name, product.category, product.summary, ...product.wellness].join(" ").toLowerCase().includes(value),
+    if (!value) return corporateProducts.slice(0, 5);
+    return corporateProducts.filter((product) =>
+      [product.name, product.category, product.summary, product.status].join(" ").toLowerCase().includes(value),
     );
   }, [query]);
 
@@ -48,7 +48,7 @@ export function SearchOverlay() {
                       <img src={product.image} alt={product.name} className="h-16 w-16 rounded-lg object-cover" />
                       <span>
                         <strong className="block text-sm">{product.name}</strong>
-                        <span className="mt-1 block text-xs text-charcoal/65">{product.summary}</span>
+                        <span className="mt-1 block text-xs text-charcoal/65">{product.status} · {product.category}</span>
                       </span>
                     </Link>
                   ))}
@@ -60,9 +60,9 @@ export function SearchOverlay() {
                 </div>
               )}
               <div className="mt-6 flex flex-wrap gap-2">
-                {wellnessTiles.map((tile) => (
-                  <button key={tile.label} onClick={() => setQuery(tile.label)} className="rounded-full bg-forest-50 px-3 py-2 text-xs font-extrabold text-forest-900">
-                    {tile.label}
+                {industries.map((industry) => (
+                  <button key={industry.slug} onClick={() => setQuery(industry.shortName)} className="rounded-full bg-forest-50 px-3 py-2 text-xs font-extrabold text-forest-900">
+                    {industry.shortName}
                   </button>
                 ))}
               </div>
