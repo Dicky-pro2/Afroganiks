@@ -7,7 +7,7 @@ import { formatAdminCurrency } from "../data/admin";
 import { adminApi, type AdminSale, type AdminWriteUp } from "../lib/api";
 import { Button } from "../components/ui/Button";
 import { cn } from "../lib/utils";
-import { supabase } from "../utils/supabase";
+import { getSupabase, isSupabaseConfigured } from "../utils/supabase";
 
 type AdminTab = "overview" | "products" | "sales" | "writeups";
 
@@ -58,7 +58,7 @@ function AdminDashboard() {
 
   return <div className="min-h-[calc(100vh-5rem)] bg-[#f5f4ef]">
     <div className="container-shell py-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Owner workspace</p><h1 className="mt-2 font-serif text-4xl font-semibold text-charcoal">Admin Dashboard</h1><p className="mt-2 text-sm text-charcoal/65">Manage products, review sales, and prepare company write-ups.</p></div><div className="flex items-center gap-2"><span className="rounded-full bg-white px-3 py-2 text-xs font-extrabold text-charcoal/55">Frontend admin preview</span><button type="button" onClick={() => { void supabase.auth.signOut(); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-forest-900/10 bg-white px-3 text-xs font-extrabold text-charcoal/70 hover:bg-forest-50"><LogOut className="h-4 w-4" /> Log out</button></div></div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Owner workspace</p><h1 className="mt-2 font-serif text-4xl font-semibold text-charcoal">Admin Dashboard</h1><p className="mt-2 text-sm text-charcoal/65">Manage products, review sales, and prepare company write-ups.</p></div><div className="flex items-center gap-2"><span className="rounded-full bg-white px-3 py-2 text-xs font-extrabold text-charcoal/55">Frontend admin preview</span><button type="button" onClick={() => { void getSupabase().auth.signOut(); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-forest-900/10 bg-white px-3 text-xs font-extrabold text-charcoal/70 hover:bg-forest-50"><LogOut className="h-4 w-4" /> Log out</button></div></div>
       <div className="mt-8 grid gap-6 lg:grid-cols-[220px_1fr]">
         <aside className="h-fit rounded-xl border border-forest-900/10 bg-white p-2 shadow-sm"><nav className="grid gap-1">{tabs.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => setActiveTab(id)} className={cn("flex items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-extrabold transition", activeTab === id ? "bg-forest-800 text-white" : "text-charcoal/70 hover:bg-forest-50 hover:text-forest-900")}><Icon className="h-4 w-4" />{label}</button>)}</nav><div className="mt-5 border-t border-forest-900/10 p-3 text-xs leading-5 text-charcoal/55">Connect this workspace to authentication and a backend before giving it to the site owner.</div></aside>
         <main className="min-w-0">
@@ -81,7 +81,7 @@ function AdminLoginPanel() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setBusy(true); setError("");
     try {
-      const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      const { error: authError } = await getSupabase().auth.signInWithPassword({ email: email.trim(), password });
       if (authError) {
         const message = authError.message.toLowerCase();
         setError(message.includes("failed to fetch") ? "Unable to load. Please check your internet connection and try again." : "Login failed. Please check your email and password.");
@@ -98,8 +98,9 @@ export function AdminPage() {
   const [session, setSession] = useState<import("@supabase/supabase-js").Session | null>(null);
   const [checking, setChecking] = useState(true);
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setChecking(false); });
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => setSession(nextSession));
+    if (!isSupabaseConfigured) { setChecking(false); return; }
+    getSupabase().auth.getSession().then(({ data }) => { setSession(data.session); setChecking(false); });
+    const { data } = getSupabase().auth.onAuthStateChange((_event, nextSession) => setSession(nextSession));
     return () => data.subscription.unsubscribe();
   }, []);
   if (checking) return <main className="grid min-h-[calc(100vh-5rem)] place-items-center bg-[#f5f4ef]">Checking secure access...</main>;

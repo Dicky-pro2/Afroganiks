@@ -1,4 +1,4 @@
-import { supabase } from "../utils/supabase";
+import { getSupabase } from "../utils/supabase";
 import type { Distributor, Product, Treatment } from "../types/catalog";
 import type { CorporateProduct, ProductStatus } from "../data/corporate";
 
@@ -17,7 +17,7 @@ type Testimonial = {
 };
 
 async function getRows<T>(table: string): Promise<T[]> {
-  const { data, error } = await supabase
+  const { data, error } = await getSupabase()
     .from(table)
     .select("*")
     .order("id", { ascending: true });
@@ -55,48 +55,48 @@ const toCorporateProduct = (product: AdminProductRow): CorporateProduct => ({ ..
 
 export const adminApi = {
   async products() {
-    const { data, error } = await supabase.from("admin_products").select("*").order("created_at", { ascending: false });
+    const { data, error } = await getSupabase().from("admin_products").select("*").order("created_at", { ascending: false });
     if (error) throw error;
     return (data ?? []).map((product) => toCorporateProduct(product as AdminProductRow));
   },
   async createProduct(product: Omit<CorporateProduct, "id" | "image"> & { image?: string }) {
-    const { data, error } = await supabase.from("admin_products").insert(product).select("*").single();
+    const { data, error } = await getSupabase().from("admin_products").insert(product).select("*").single();
     if (error) throw error;
     return toCorporateProduct(data as AdminProductRow);
   },
   async updateProduct(id: string, product: Partial<Omit<CorporateProduct, "id">>) {
-    const { data, error } = await supabase.from("admin_products").update(product).eq("id", id).select("*").single();
+    const { data, error } = await getSupabase().from("admin_products").update(product).eq("id", id).select("*").single();
     if (error) throw error;
     return toCorporateProduct(data as AdminProductRow);
   },
   async deleteProduct(id: string) {
-    const { error } = await supabase.from("admin_products").delete().eq("id", id);
+    const { error } = await getSupabase().from("admin_products").delete().eq("id", id);
     if (error) throw error;
   },
   async uploadProductImage(file: File) {
     const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
     const path = `products/${crypto.randomUUID()}.${extension}`;
-    const { error } = await supabase.storage.from("product-images").upload(path, file, { upsert: false, contentType: file.type });
+    const { error } = await getSupabase().storage.from("product-images").upload(path, file, { upsert: false, contentType: file.type });
     if (error) throw error;
-    return supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+    return getSupabase().storage.from("product-images").getPublicUrl(path).data.publicUrl;
   },
   async writeUps() {
-    const { data, error } = await supabase.from("admin_writeups").select("*").order("created_at", { ascending: false });
+    const { data, error } = await getSupabase().from("admin_writeups").select("*").order("created_at", { ascending: false });
     if (error) throw error;
     return (data ?? []).map((item) => ({ ...item, date: new Date(item.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) })) as AdminWriteUp[];
   },
   async createWriteUp(writeUp: Pick<AdminWriteUp, "title" | "category" | "status">) {
-    const { data, error } = await supabase.from("admin_writeups").insert(writeUp).select("*").single();
+    const { data, error } = await getSupabase().from("admin_writeups").insert(writeUp).select("*").single();
     if (error) throw error;
     return data as AdminWriteUp;
   },
   async sales() {
-    const { data, error } = await supabase.from("admin_sales").select("*").order("created_at", { ascending: false });
+    const { data, error } = await getSupabase().from("admin_sales").select("*").order("created_at", { ascending: false });
     if (error) throw error;
     return (data ?? []).map((sale) => ({ ...sale, date: new Date(sale.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) })) as AdminSale[];
   },
   async submitEnquiry(enquiry: Record<string, string>) {
-    const { error } = await supabase.from("contact_enquiries").insert(enquiry);
+    const { error } = await getSupabase().from("contact_enquiries").insert(enquiry);
     if (error) throw error;
   },
 };
