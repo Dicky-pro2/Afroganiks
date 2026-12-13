@@ -1,5 +1,5 @@
 import { ChevronDown, Menu, Search, X } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useUIStore } from "../stores/ui";
 import { corporateNav, industries } from "../data/corporate";
@@ -7,18 +7,26 @@ import { corporateNav, industries } from "../data/corporate";
 export function Header() {
   const { openSearch, menuOpen, toggleMenu, closeMenu } = useUIStore();
   const [industriesOpen, setIndustriesOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const industriesMenuRef = useRef<HTMLDivElement>(null);
   const mobileIndustriesMenuRef = useRef<HTMLDivElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  const moreItems = corporateNav.slice(6, 11);
+  const moreActive = moreItems.some(([, href]) => location.pathname.startsWith(href));
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
       const target = event.target as Node;
       const insideDesktopMenu = industriesMenuRef.current?.contains(target);
       const insideMobileMenu = mobileIndustriesMenuRef.current?.contains(target);
+      const insideMoreMenu = moreMenuRef.current?.contains(target);
       if (!insideDesktopMenu && !insideMobileMenu) setIndustriesOpen(false);
+      if (!insideMoreMenu) setMoreOpen(false);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIndustriesOpen(false);
+      if (event.key === "Escape") setMoreOpen(false);
     };
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -53,6 +61,14 @@ export function Header() {
               </div>
             </div>
           ) : <NavLink key={href} to={href} className={({ isActive }) => `text-xs font-extrabold ${isActive ? "text-forest-800" : "text-charcoal/75 hover:text-forest-800"}`}>{label}</NavLink>)}
+          <div ref={moreMenuRef} className="relative">
+            <button type="button" aria-haspopup="true" aria-expanded={moreOpen} onClick={() => setMoreOpen((open) => !open)} className={`inline-flex items-center gap-1 text-xs font-extrabold ${moreActive ? "text-forest-800" : "text-charcoal/75 hover:text-forest-800"}`}>
+              More<ChevronDown className={`h-3.5 w-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`} />
+            </button>
+            <div className={`${moreOpen ? "visible opacity-100" : "invisible opacity-0"} absolute right-0 top-full mt-5 w-64 rounded-xl border border-forest-900/10 bg-white p-2 shadow-lift transition`}>
+              {moreItems.map(([label, href]) => <NavLink key={href} to={href} onClick={() => setMoreOpen(false)} className={({ isActive }) => `block rounded-lg px-3 py-3 text-sm font-extrabold ${isActive ? "bg-forest-50 text-forest-800" : "text-charcoal/75 hover:bg-forest-50 hover:text-forest-900"}`}>{label}</NavLink>)}
+            </div>
+          </div>
         </nav>
         <div className="flex items-center gap-1">
           <button aria-label="Search products" onClick={openSearch} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50">

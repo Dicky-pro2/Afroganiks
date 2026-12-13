@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <motion.article
-      whileHover={{ y: -4 }}
+      whileHover={{ y: -2 }}
       className="group relative overflow-hidden rounded-xl border border-forest-900/10 bg-white shadow-sm transition hover:shadow-lift"
     >
       <button
@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
           <img
             src={product.image}
             alt={product.name}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             loading="lazy"
           />
         </div>

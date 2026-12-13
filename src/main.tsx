@@ -1,11 +1,22 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { MotionConfig } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
 import { AppLayout } from "./layouts/AppLayout";
 import { HomePage } from "./pages/HomePage";
-import { AboutCorporatePage, CorporateProductPage, CorporateProductsPage, IndustriesPage, IndustryPage, InfoPage, InsightPage, InsightsPage, ManufacturingPage } from "./pages/CorporatePages";
+import {
+  AboutCorporatePage,
+  CorporateProductPage,
+  CorporateProductsPage,
+  IndustriesPage,
+  IndustryPage,
+  InfoPage,
+  InsightPage,
+  InsightsPage,
+  ManufacturingPage,
+} from "./pages/CorporatePages";
 import { ContactPage } from "./pages/ContactPage";
 import { AdminPage } from "./pages/AdminPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -45,8 +56,10 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
-    </QueryClientProvider>
+      </QueryClientProvider>
+    </MotionConfig>
   </React.StrictMode>,
 );
