@@ -12,7 +12,7 @@ export function Footer() {
             Transforming African Resources. Engineering Industrial Value. Manufacturing for the World.
           </p>
           <div className="mt-6 grid gap-3 text-sm text-white/78">
-            <span className="flex gap-3"><Mail className="h-5 w-5 text-sage" /> Official contact details to be supplied</span>
+            <span className="flex gap-3"><Mail className="h-5 w-5 text-sage" /> Contact the company for current details</span>
             <span className="flex gap-3"><MapPin className="h-5 w-5 text-sage" /> Orogwe, Owerri, Imo State, Nigeria</span>
           </div>
         </div>

@@ -82,7 +82,7 @@ export const corporateProducts: CorporateProduct[] = [
     division: "nutraceuticals" as IndustrySlug,
     category: "Nutraceutical brands",
     status: (name === "Oligocaps" || name === "Afroganiks Bitters" ? "Available" : "Market Enquiry") as ProductStatus,
-    summary: "Approved product information, composition, directions and market status to be confirmed before publication.",
+    summary: "Product information is maintained according to approved company records.",
   })),
   { id: "food-coffee", slug: "afroganiks-origin-coffee", name: "Afroganiks Origin Coffee", division: "foods", category: "Foods and beverage brands", status: "In Development", summary: "A brand concept subject to product development and commercial readiness review." },
   { id: "food-coco", slug: "coco-pulse", name: "Coco Pulse", division: "foods", category: "Foods and beverage brands", status: "In Development", summary: "A food and beverage concept subject to product development and commercial readiness review." },
@@ -102,9 +102,9 @@ export const capabilities = [
 export const processSteps = ["Business enquiry", "Product and market assessment", "Technical and regulatory review", "Development proposal and commercial alignment", "Formulation or process development", "Manufacturing preparation and approval", "Commercial production and ongoing quality review"];
 
 export const insights = [
-  { slug: "building-africas-manufacturing-future", title: "Building Africa's Manufacturing Future", category: "African manufacturing", date: "Editorial placeholder", summary: "A corporate perspective on transforming local resources into industrial value." },
-  { slug: "from-resource-to-product", title: "From Resource to Product", category: "Value addition", date: "Editorial placeholder", summary: "How research, product development and manufacturing discipline connect across the platform." },
-  { slug: "responsible-development", title: "Responsible Development Across Four Divisions", category: "Quality and responsibility", date: "Editorial placeholder", summary: "The principles that guide product status, claims, quality and future capability." },
+  { slug: "building-africas-manufacturing-future", title: "Building Africa's Manufacturing Future", category: "African manufacturing", date: "Company insight", summary: "A corporate perspective on transforming local resources into industrial value." },
+  { slug: "from-resource-to-product", title: "From Resource to Product", category: "Value addition", date: "Company insight", summary: "How research, product development and manufacturing discipline connect across the platform." },
+  { slug: "responsible-development", title: "Responsible Development Across Four Divisions", category: "Quality and responsibility", date: "Company insight", summary: "The principles that guide product status, claims, quality and future capability." },
 ];
 
 export const corporateNav = [
