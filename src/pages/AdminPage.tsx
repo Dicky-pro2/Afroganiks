@@ -80,9 +80,17 @@ function AdminLoginPanel() {
   const [busy, setBusy] = useState(false);
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setBusy(true); setError("");
-    const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (authError) setError(authError.message);
-    setBusy(false);
+    try {
+      const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (authError) {
+        const message = authError.message.toLowerCase();
+        setError(message.includes("failed to fetch") ? "Unable to load. Please check your internet connection and try again." : "Login failed. Please check your email and password.");
+      }
+    } catch {
+      setError("Login failed. Please check your internet connection and try again.");
+    } finally {
+      setBusy(false);
+    }
   };
   return <main className="grid min-h-[calc(100vh-5rem)] place-items-center bg-[#f5f4ef] px-4 py-12"><motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md rounded-2xl border border-forest-900/10 bg-white p-7 shadow-soft"><div className="text-center"><LockKeyhole className="mx-auto h-10 w-10 text-forest-800" /><h1 className="mt-4 font-serif text-4xl font-semibold">Admin Login</h1><p className="mt-3 text-sm text-charcoal/65">Sign in with the owner account created in Supabase.</p></div><form onSubmit={handleSubmit} className="mt-7 grid gap-4"><label className="grid gap-2 text-sm font-extrabold">Email<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="min-h-12 rounded-lg border px-3 font-normal" /></label><label className="grid gap-2 text-sm font-extrabold">Password<input type="password" required value={password} onChange={(event) => setPassword(event.target.value)} className="min-h-12 rounded-lg border px-3 font-normal" /></label>{error ? <p className="rounded-lg bg-red-50 p-3 text-sm font-bold text-red-700">{error}</p> : null}<Button type="submit" disabled={busy} className="w-full">{busy ? "Signing in..." : "Log In"}</Button></form></motion.section></main>;
 }
