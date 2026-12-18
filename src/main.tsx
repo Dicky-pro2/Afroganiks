@@ -19,6 +19,7 @@ import {
 } from "./pages/CorporatePages";
 import { ContactPage } from "./pages/ContactPage";
 import { AdminPage } from "./pages/AdminPage";
+import { BulkOrdersPage, DistributionPage } from "./pages/CommercialPages";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 const queryClient = new QueryClient({
@@ -38,6 +39,8 @@ const router = createBrowserRouter([
       { path: "/industries", element: <IndustriesPage /> },
       { path: "/industries/:slug", element: <IndustryPage /> },
       { path: "/products", element: <CorporateProductsPage /> },
+      { path: "/bulk-orders", element: <BulkOrdersPage /> },
+      { path: "/distribution", element: <DistributionPage /> },
       { path: "/products/:slug", element: <CorporateProductPage /> },
       { path: "/manufacturing", element: <ManufacturingPage /> },
       { path: "/research", element: <InfoPage kind="research" /> },

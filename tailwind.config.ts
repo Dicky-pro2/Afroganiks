@@ -6,26 +6,28 @@ const config: Config = {
     extend: {
       colors: {
         forest: {
-          50: "#eef7ef",
-          100: "#d8ead9",
-          200: "#afd3b4",
-          300: "#84b98d",
-          400: "#5d9a68",
-          500: "#347543",
-          600: "#215d32",
-          700: "#174726",
-          800: "#10371e",
-          900: "#092413"
+          50: "#F5F4EF",
+          100: "#E7EDE7",
+          200: "#C9D7CC",
+          300: "#A9C0AE",
+          400: "#7FA087",
+          500: "#52785E",
+          600: "#3A654A",
+          700: "#2D6044",
+          800: "#244C38",
+          900: "#173D2B",
+          950: "#0E2A1D"
         },
-        ivory: "#fbf7ef",
-        cream: "#f5ecdc",
-        sage: "#dfe9d6",
-        gold: "#b98b3f",
-        charcoal: "#17201a"
+        ivory: "#E7D9B9",
+        cream: "#F5F4EF",
+        sage: "#DDE2DB",
+        gold: "#B38A42",
+        charcoal: "#202520"
       },
       fontFamily: {
         sans: ["Manrope", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["Fraunces", "Georgia", "Cambria", "serif"]
+        serif: ["Manrope", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        editorial: ["DM Serif Display", "Georgia", "Cambria", "serif"]
       },
       boxShadow: {
         soft: "0 18px 50px rgba(16, 55, 30, 0.10)",

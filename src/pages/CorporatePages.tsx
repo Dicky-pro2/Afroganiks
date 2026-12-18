@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Factory, FlaskConical, Leaf, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Factory, FlaskConical, Leaf, ShieldCheck, UsersRound } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -10,18 +10,76 @@ import { CorporateProductCard } from "../components/corporate/CorporateProductCa
 import { Button } from "../components/ui/Button";
 import { SectionHeader } from "../components/ui/SectionHeader";
 import { capabilities, corporateProducts, industries, insights, processSteps } from "../data/corporate";
+import businessDayLogo from "../assets/images 1.png";
+import guardianLogo from "../assets/images 3.png";
+import dstvLogo from "../assets/images 4.png";
+import vanguardLogo from "../assets/images 5.png";
+import connectNigeriaLogo from "../assets/images 6.png";
+import theNationLogo from "../assets/images 7.png";
+import pharmaWestAfricaLogo from "../assets/images 8.png";
 
 const industrialImage = "https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=80";
 const researchImage = "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80";
+const mediaLogos = [
+  { name: "BusinessDay", src: businessDayLogo },
+  { name: "The Guardian", src: guardianLogo, crop: true },
+  { name: "DStv", src: dstvLogo },
+  { name: "Vanguard", src: vanguardLogo },
+  { name: "Connect Nigeria", src: connectNigeriaLogo },
+  { name: "The Nation", src: theNationLogo },
+  { name: "Pharma West Africa", src: pharmaWestAfricaLogo },
+];
 
 export function CorporateHomePage() {
   return <>
-    <CorporateHero eyebrow="Afroganiks Industries Limited" title="Building Africa's Manufacturing Future." text="We transform natural, agricultural and renewable resources into high-value products for consumer and industrial markets through manufacturing, product development, research and responsible value addition." primaryHref="/industries" primaryLabel="Explore Our Industries" secondaryHref="/contact" secondaryLabel="Start a Conversation" image={industrialImage} />
+    <CorporateHero eyebrow="Afroganiks Industries Limited" title="Building Africa's Manufacturing Future." text="We transform natural, agricultural and renewable resources into high-value products for consumer and industrial markets through manufacturing, product development, research and responsible value addition." primaryHref="/industries" primaryLabel="Explore Our Industries" secondaryHref="/partnerships" secondaryLabel="Partner With Afroganiks" image={industrialImage} />
+    <section className="bg-white py-8">
+      <div className="container-shell">
+        <p className="mb-5 text-center text-xs font-extrabold uppercase tracking-[0.18em] text-forest-700">As seen in</p>
+        <div className="grid grid-cols-2 items-center gap-x-6 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+          {mediaLogos.map((logo) => (
+            <div key={logo.name} className="flex h-16 items-center justify-center">
+              <img
+                src={logo.src}
+                alt={`${logo.name} logo`}
+                className={logo.crop ? "h-14 w-full object-cover" : "max-h-14 max-w-full object-contain"}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-center text-xs text-charcoal/55">Links to original coverage should be added after verification.</p>
+      </div>
+    </section>
+    <section className="border-y border-forest-900/10 bg-white py-7"><div className="container-shell grid gap-5 text-center sm:grid-cols-3"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">One enterprise</p><p className="mt-2 font-serif text-xl font-semibold">Four industries</p></div><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">One vision</p><p className="mt-2 font-serif text-xl font-semibold">Industrial value</p></div><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">One promise</p><p className="mt-2 font-serif text-xl font-semibold">Made for Africa</p></div></div></section>
     <section className="container-shell py-16"><SectionHeader eyebrow="One African enterprise" title="Four industries. One industrial vision." text="Afroganiks is building a connected manufacturing platform across nutraceuticals, foods, biomass and cosmetics. Each division has a distinct market focus, supported by shared strategy, quality systems, sourcing and partnerships." /><div className="grid gap-5 md:grid-cols-2">{industries.map((industry) => <IndustryCard key={industry.slug} industry={industry} />)}</div></section>
     <section className="bg-white py-16"><div className="container-shell grid items-center gap-10 lg:grid-cols-2"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-700">Our industrial vision</p><h2 className="mt-3 font-serif text-4xl font-semibold leading-tight">Transforming African resources into industrial value.</h2><p className="mt-5 text-base leading-8 text-charcoal/70">Africa's future will be shaped not only by the resources it possesses, but by the products, technologies, enterprises and jobs it creates from those resources. Afroganiks is building a platform that supports local value addition and global relevance.</p><Link to="/about"><Button variant="outline" className="mt-6">Discover Our Story <ArrowRight className="h-4 w-4" /></Button></Link></div><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80" alt="Industrial value creation" className="h-[380px] w-full rounded-2xl object-cover" /></div></section>
+    <section className="bg-ivory py-16"><div className="container-shell"><SectionHeader eyebrow="Products and brands" title="Products with a clear path from idea to market." text="Explore the portfolio across four divisions. Product status is shown clearly while approved product details are added through the connected catalogue." /><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{corporateProducts.slice(0, 4).map((product) => <CorporateProductCard key={product.id} product={product} />)}</div><Link to="/products" className="mt-8 inline-flex items-center text-sm font-extrabold text-forest-800">View Products & Brands <ArrowUpRight className="ml-2 h-4 w-4" /></Link></div></section>
     <section className="container-shell py-16"><SectionHeader eyebrow="Capabilities" title="From product concept to manufacturing partnership." text="Our developing capabilities span concept assessment, formulation, raw-material evaluation, processing, manufacturing preparation, quality assurance, packaging coordination and selected contract or private-label manufacturing." /><div className="grid gap-4 md:grid-cols-4">{capabilities.map(([title, text, Icon], index) => <motion.article key={title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.4, delay: index * 0.08 }} className="rounded-xl border border-forest-900/10 bg-white p-5"><Icon className="h-8 w-8 text-forest-800" /><h3 className="mt-4 text-sm font-extrabold">{title}</h3><p className="mt-2 text-sm leading-6 text-charcoal/65">{text}</p></motion.article>)}</div></section>
+    <section className="bg-white py-16">
+      <div className="container-shell">
+        <SectionHeader eyebrow="Quality and responsibility" title="Responsible growth, built on clear standards." text="Our quality and sustainability commitments are grounded in the requirements of each product and process, with claims and credentials published only when verified." />
+        <div className="grid gap-5 md:grid-cols-2">
+          <Link to="/quality" className="rounded-xl border border-forest-900/10 bg-cream p-7 transition hover:border-gold">
+            <ShieldCheck className="h-8 w-8 text-forest-800" />
+            <h3 className="mt-4 font-serif text-2xl font-semibold">Quality &amp; Compliance</h3>
+            <p className="mt-3 text-sm leading-7 text-charcoal/70">Quality practices are developed for each product category, from responsible sourcing and documented procedures to testing, traceability and applicable regulatory requirements.</p>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest-800">Our quality approach <ArrowRight className="h-4 w-4" /></span>
+          </Link>
+          <Link to="/sustainability" className="rounded-xl border border-forest-900/10 bg-cream p-7 transition hover:border-gold">
+            <Leaf className="h-8 w-8 text-forest-800" />
+            <h3 className="mt-4 font-serif text-2xl font-semibold">Sustainability &amp; Value Addition</h3>
+            <p className="mt-3 text-sm leading-7 text-charcoal/70">We are exploring practical resource efficiency, responsible sourcing, agricultural by-product use and local industrial development without making unverified environmental claims.</p>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest-800">Our sustainability approach <ArrowRight className="h-4 w-4" /></span>
+          </Link>
+        </div>
+      </div>
+    </section>
+    <section className="container-shell py-16"><div className="grid gap-5 rounded-2xl bg-[#e7d9b9] p-8 md:grid-cols-2 md:p-12"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-800">Distribution network</p><h2 className="mt-3 font-serif text-4xl font-semibold">Take African innovation to more markets.</h2><p className="mt-4 text-sm leading-7 text-charcoal/70">Explore an authorised distribution relationship or submit a commercial supply enquiry for your market.</p></div><div className="flex flex-col justify-center gap-3 sm:flex-row md:justify-end"><Link to="/distribution"><Button>Find a Distributor <ArrowRight className="h-4 w-4" /></Button></Link><Link to="/bulk-orders"><Button variant="outline">Bulk Orders <ArrowRight className="h-4 w-4" /></Button></Link></div></div></section>
     <section className="bg-forest-900 py-16 text-white"><div className="container-shell grid items-center gap-8 lg:grid-cols-2"><div><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#e7d9b9]">Research and innovation</p><h2 className="mt-3 font-serif text-4xl font-semibold">Turning ideas and resources into practical industrial value.</h2><p className="mt-4 text-base leading-8 text-white/70">We welcome suitable collaboration with universities, research institutes, laboratories, technical experts and industry organisations.</p><Link to="/research"><Button variant="outline" className="mt-6 border-white/30 bg-transparent text-white hover:bg-white hover:text-forest-900">Explore Research <ArrowRight className="h-4 w-4" /></Button></Link></div><img src={researchImage} alt="Research and innovation laboratory" className="h-[340px] w-full rounded-2xl object-cover" /></div></section>
-    <section className="container-shell py-16"><div className="rounded-2xl bg-[#e7d9b9] p-8 md:p-12"><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-800">Partnerships</p><h2 className="mt-3 max-w-3xl font-serif text-4xl font-semibold">Africa's future is manufactured.</h2><p className="mt-4 max-w-2xl text-base leading-7 text-charcoal/70">Explore our industries, discover our products and capabilities, or speak with our team about a potential partnership.</p><div className="mt-6 flex flex-col gap-3 sm:flex-row"><Link to="/partnerships"><Button>Partnership Opportunities</Button></Link><Link to="/contact"><Button variant="outline">Contact Afroganiks</Button></Link></div></div></section>
+    <section className="container-shell py-16"><SectionHeader eyebrow="Insights" title="Ideas and perspectives on African manufacturing." text="Company news, product and process developments, research updates and responsible value addition." /><div className="grid gap-5 md:grid-cols-3">{insights.map((article) => <article key={article.slug} className="border-t border-forest-900/15 pt-5"><p className="text-xs font-extrabold uppercase tracking-[0.14em] text-forest-700">{article.category}</p><h3 className="mt-3 font-serif text-2xl font-semibold">{article.title}</h3><p className="mt-3 text-sm leading-7 text-charcoal/65">{article.summary}</p><Link to={`/insights/${article.slug}`} className="mt-5 inline-flex items-center text-sm font-extrabold text-forest-800">Read insight <ArrowRight className="ml-2 h-4 w-4" /></Link></article>)}</div></section>
+    <section className="container-shell pb-16"><div className="rounded-2xl bg-ivory p-8 md:p-12"><p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest-800">Partnerships</p><h2 className="mt-3 max-w-3xl font-editorial text-4xl font-normal">Africa's future is manufactured.</h2><p className="mt-4 max-w-2xl text-base leading-7 text-charcoal/70">Explore our industries, discover our products and capabilities, or speak with our team about a potential partnership.</p><div className="mt-6 flex flex-col gap-3 sm:flex-row"><Link to="/partnerships"><Button>Partnership Opportunities</Button></Link><Link to="/contact"><Button variant="outline">Contact Afroganiks</Button></Link></div></div></section>
   </>;
 }
 

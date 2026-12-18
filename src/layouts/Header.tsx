@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useUIStore } from "../stores/ui";
 import { corporateNav, industries } from "../data/corporate";
+import logo from "../assets/afroganiks-logo.png";
 
 export function Header() {
   const { openSearch, menuOpen, toggleMenu, closeMenu } = useUIStore();
@@ -37,18 +38,15 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-cream/95 backdrop-blur-xl">
       <div className="bg-forest-900 text-white">
-        <div className="container-shell flex min-h-8 items-center justify-between gap-4 text-[11px] font-bold">
-          <span>Transforming African Resources</span>
-          <span className="hidden sm:inline">Engineering Industrial Value</span>
-          <span className="hidden md:inline">Manufacturing for the World</span>
+        <div className="container-shell flex min-h-8 items-center justify-center text-center text-[10px] font-bold uppercase tracking-[0.12em]">
+          Transforming African Resources. Engineering Industrial Value. Manufacturing for the World.
         </div>
       </div>
       <div className="container-shell flex h-16 items-center justify-between gap-4">
         <Link to="/" className="shrink-0" onClick={closeMenu}>
-          <span className="block font-serif text-2xl font-semibold tracking-tight text-forest-900">Afroganiks</span>
-          <span className="block text-[9px] font-extrabold uppercase tracking-[0.18em] text-gold">Industries Limited</span>
+          <img src={logo} alt="Afroganiks Industries Limited" className="h-14 w-auto object-contain" />
         </Link>
         <nav className="hidden items-center gap-5 xl:flex">
           {corporateNav.slice(0, 6).map(([label, href]) => label === "Our Industries" ? (
@@ -74,7 +72,7 @@ export function Header() {
           <button aria-label="Search products" onClick={openSearch} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50">
             <Search className="h-5 w-5" />
           </button>
-          <Link to="/contact" className="ml-2 hidden rounded-lg bg-forest-800 px-5 py-3 text-xs font-extrabold text-white hover:bg-forest-700 lg:inline-flex">Contact Us</Link>
+          <Link to="/distribution" className="ml-2 hidden rounded-lg bg-forest-800 px-5 py-3 text-xs font-extrabold text-white hover:bg-forest-700 lg:inline-flex">Find a Distributor</Link>
           <button aria-label="Toggle menu" onClick={toggleMenu} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50 xl:hidden">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
