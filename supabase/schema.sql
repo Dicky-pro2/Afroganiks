@@ -149,6 +149,11 @@ alter table public.admin_writeups enable row level security;
 alter table public.admin_sales enable row level security;
 alter table public.contact_enquiries enable row level security;
 
+grant select on public.admin_products to anon, authenticated;
+grant insert, update, delete on public.admin_products to authenticated;
+drop policy if exists "Public can read admin products" on public.admin_products;
+create policy "Public can read admin products" on public.admin_products for select to anon, authenticated using (true);
+drop policy if exists "Authenticated admins can manage products" on public.admin_products;
 create policy "Authenticated admins can manage products" on public.admin_products for all to authenticated using (true) with check (true);
 create policy "Authenticated admins can manage writeups" on public.admin_writeups for all to authenticated using (true) with check (true);
 create policy "Authenticated admins can read sales" on public.admin_sales for select to authenticated using (true);

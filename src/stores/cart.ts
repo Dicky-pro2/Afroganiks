@@ -1,15 +1,21 @@
 import { create } from "zustand";
-import type { Product } from "../types/catalog";
+
+export type CartProduct = {
+  id: string;
+  name: string;
+  category?: string;
+  image?: string;
+};
 
 type CartItem = {
-  product: Product;
+  product: CartProduct;
   quantity: number;
 };
 
 type CartState = {
   items: CartItem[];
   isOpen: boolean;
-  addItem: (product: Product) => void;
+  addItem: (product: CartProduct) => void;
   removeItem: (id: string) => void;
   setQuantity: (id: string, quantity: number) => void;
   openCart: () => void;
@@ -44,6 +50,3 @@ export const useCartStore = create<CartState>((set) => ({
   closeCart: () => set({ isOpen: false }),
   clearCart: () => set({ items: [] }),
 }));
-
-export const cartSubtotal = (items: CartItem[]) =>
-  items.reduce((total, item) => total + item.product.price * item.quantity, 0);

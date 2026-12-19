@@ -101,14 +101,47 @@ export const capabilities = [
 
 export const processSteps = ["Business enquiry", "Product and market assessment", "Technical and regulatory review", "Development proposal and commercial alignment", "Formulation or process development", "Manufacturing preparation and approval", "Commercial production and ongoing quality review"];
 
-export const insights = [
-  { slug: "building-africas-manufacturing-future", title: "Building Africa's Manufacturing Future", category: "African manufacturing", date: "Company insight", summary: "A corporate perspective on transforming local resources into industrial value." },
-  { slug: "from-resource-to-product", title: "From Resource to Product", category: "Value addition", date: "Company insight", summary: "How research, product development and manufacturing discipline connect across the platform." },
-  { slug: "responsible-development", title: "Responsible Development Across Four Divisions", category: "Quality and responsibility", date: "Company insight", summary: "The principles that guide product status, claims, quality and future capability." },
+export const mediaCoverage = [
+  {
+    title: "Afroganiks eyes share of $6.3 trillion global wellness market",
+    source: "The Guardian",
+    date: "30 August 2025",
+    category: "Business",
+    summary: "The Guardian reports on Afroganiks' ambitions in the natural-health sector and its approach to African herbs, research and manufacturing.",
+    image: "https://cdn.guardian.ng/wp-content/uploads/2025/08/IMG-20250829-WA0058.jpg",
+    url: "https://guardian.ng/business-services/agro-care/afroganiks-eyes-share-of-6-3-trillion-global-wellness-market/",
+  },
+  {
+    title: "Afroganiks showcases revolutionary organic fertility, wellness brands at Pharma West Africa 2025",
+    source: "The Guardian",
+    date: "23 March 2025",
+    category: "Trade show",
+    summary: "Coverage of Afroganiks' participation at the Pharma West Africa 2025 exhibition and its wellness brands.",
+    image: "https://cdn.guardian.ng/wp-content/uploads/2025/03/Pharma.jpg",
+    url: "https://guardian.ng/news/afroganiks-showcases-revolutionary-organic-fertility-wellness-brands-at-pharma-west-africa-2025/",
+  },
+  {
+    title: "Afroganiks calls for more clinical trials on herbal-based drugs, partners LASUTH",
+    source: "The Guardian",
+    date: "13 December 2022",
+    category: "Research",
+    summary: "A report on Afroganiks' call for more clinical trials of herbal products and its partnership with LASUTH.",
+    image: "https://cdn.guardian.ng/wp-content/uploads/2022/12/IMG-20221213-WA0015.jpg",
+    url: "https://guardian.ng/news/afroganiks-calls-for-more-clinical-trials-on-herbal-based-drugs-partners-lasuth/",
+  },
+  {
+    title: "Afroganiks launches six herbal products, expands operations",
+    source: "BusinessDay",
+    date: "7 December 2022",
+    category: "Product launch",
+    summary: "BusinessDay reports on the launch of six herbal products and Afroganiks' expansion into other African markets.",
+    image: "https://cdn.businessday.ng/2022/12/IMG-20221205-WA0019.jpg",
+    url: "https://businessday.ng/agriculture/article/afroganiks-launches-six-herbal-products-expands-operations/",
+  },
 ];
 
 export const corporateNav = [
-  ["Home", "/"], ["About Us", "/about"], ["Our Industries", "/industries"], ["Products & Brands", "/products"], ["Manufacturing & Services", "/manufacturing"], ["Research & Innovation", "/research"], ["Quality & Compliance", "/quality"], ["Sustainability", "/sustainability"], ["Partnerships & Investment", "/partnerships"], ["Careers & Training", "/careers"], ["Insights", "/insights"], ["Contact", "/contact"],
+  ["Home", "/"], ["About Us", "/about"], ["Our Industries", "/industries"], ["Products & Brands", "/products"], ["Manufacturing & Services", "/manufacturing"], ["Research & Innovation", "/research"], ["Quality & Compliance", "/quality"], ["Sustainability", "/sustainability"], ["Partnerships & Investment", "/partnerships"], ["Careers & Training", "/careers"], ["News & Media", "/insights"], ["Contact", "/contact"],
 ] as const;
 
 export const statusStyles: Record<ProductStatus, string> = {

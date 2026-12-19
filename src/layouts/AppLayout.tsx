@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { SearchOverlay } from "../features/search/SearchOverlay";
+import { CartDrawer } from "../features/cart/CartDrawer";
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   "/": { title: "Afroganiks Industries | Transforming African Resources", description: "Afroganiks Industries transforms African resources through manufacturing, research, product development and responsible industrial value addition." },
@@ -17,7 +18,7 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   "/sustainability": { title: "Sustainability | Afroganiks Industries", description: "See how Afroganiks approaches responsible resource use and sustainable industrial development." },
   "/partnerships": { title: "Partnerships and Investment | Afroganiks Industries", description: "Start a partnership or investment conversation with Afroganiks Industries." },
   "/careers": { title: "Careers and Training | Afroganiks Industries", description: "Explore careers, training and future opportunities with Afroganiks Industries." },
-  "/insights": { title: "Insights | Afroganiks Industries", description: "Read Afroganiks perspectives on African manufacturing, value addition and responsible development." },
+  "/insights": { title: "News & Media | Afroganiks Industries", description: "Read independent media coverage of Afroganiks Industries, its products and its work." },
   "/contact": { title: "Contact Afroganiks Industries", description: "Contact Afroganiks Industries about products, manufacturing, partnerships, research or distribution." },
 };
 
@@ -30,5 +31,5 @@ export function AppLayout() {
     if (!description) { description = document.createElement("meta"); description.setAttribute("name", "description"); document.head.appendChild(description); }
     description.setAttribute("content", meta.description);
   }, [pathname]);
-  return <><Header /><main><Outlet /></main><Footer /><SearchOverlay /></>;
+  return <><Header /><main><Outlet /></main><Footer /><SearchOverlay /><CartDrawer /></>;
 }

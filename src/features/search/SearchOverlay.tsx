@@ -3,18 +3,20 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { corporateProducts, industries } from "../../data/corporate";
+import { useCorporateProducts } from "../../hooks/useCorporateProducts";
 import { useUIStore } from "../../stores/ui";
 
 export function SearchOverlay() {
   const { searchOpen, closeSearch } = useUIStore();
   const [query, setQuery] = useState("");
+  const { data: products = corporateProducts } = useCorporateProducts();
   const results = useMemo(() => {
     const value = query.trim().toLowerCase();
-    if (!value) return corporateProducts.slice(0, 5);
-    return corporateProducts.filter((product) =>
+    if (!value) return products.slice(0, 5);
+    return products.filter((product) =>
       [product.name, product.category, product.summary, product.status].join(" ").toLowerCase().includes(value),
     );
-  }, [query]);
+  }, [products, query]);
 
   return (
     <AnimatePresence>
@@ -45,7 +47,7 @@ export function SearchOverlay() {
                 <div className="mt-3 grid gap-3">
                   {results.map((product) => (
                     <Link key={product.id} to={`/products/${product.slug}`} onClick={closeSearch} className="grid grid-cols-[64px_1fr] gap-3 rounded-xl border border-forest-900/10 p-2 transition hover:bg-forest-50">
-                      <img src={product.image} alt={product.name} className="h-16 w-16 rounded-lg object-cover" />
+                      {product.image ? <img src={product.image} alt="" className="h-16 w-16 rounded-lg object-cover" /> : <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-lg bg-ivory font-serif text-lg font-semibold text-forest-800">{product.name.slice(0, 1)}</span>}
                       <span>
                         <strong className="block text-sm">{product.name}</strong>
                         <span className="mt-1 block text-xs text-charcoal/65">{product.status} · {product.category}</span>

@@ -18,7 +18,7 @@ export function Footer() {
           </div>
         </div>
         <div><h3 className="text-sm font-extrabold">Industries</h3><ul className="mt-4 grid gap-3 text-sm text-white/70">{industries.map((industry) => <li key={industry.slug}><Link to={`/industries/${industry.slug}`} className="hover:text-white">{industry.shortName}</Link></li>)}</ul></div>
-        <div><h3 className="text-sm font-extrabold">Company</h3><ul className="mt-4 grid gap-3 text-sm text-white/70">{[["About Us","/about"],["Products & Brands","/products"],["Manufacturing & Services","/manufacturing"],["Research & Innovation","/research"],["Insights","/insights"]].map(([label, href]) => <li key={href}><Link to={href} className="hover:text-white">{label}</Link></li>)}</ul></div>
+        <div><h3 className="text-sm font-extrabold">Company</h3><ul className="mt-4 grid gap-3 text-sm text-white/70">{[["About Us","/about"],["Products & Brands","/products"],["Manufacturing & Services","/manufacturing"],["Research & Innovation","/research"],["News & Media","/insights"]].map(([label, href]) => <li key={href}><Link to={href} className="hover:text-white">{label}</Link></li>)}</ul></div>
         <div><h3 className="text-sm font-extrabold">Engage</h3><ul className="mt-4 grid gap-3 text-sm text-white/70">{[["Quality & Compliance","/quality"],["Sustainability","/sustainability"],["Partnerships & Investment","/partnerships"],["Careers & Training","/careers"],["Contact","/contact"]].map(([label, href]) => <li key={href}><Link to={href} className="hover:text-white">{label}</Link></li>)}</ul></div>
       </div>
       <div className="container-shell border-t border-white/12 py-6">

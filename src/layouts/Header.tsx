@@ -1,12 +1,15 @@
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingCart, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useUIStore } from "../stores/ui";
+import { useCartStore } from "../stores/cart";
 import { corporateNav, industries } from "../data/corporate";
 import logo from "../assets/afroganiks-logo.png";
 
 export function Header() {
   const { openSearch, menuOpen, toggleMenu, closeMenu } = useUIStore();
+  const openCart = useCartStore((state) => state.openCart);
+  const cartCount = useCartStore((state) => state.items.reduce((count, item) => count + item.quantity, 0));
   const [industriesOpen, setIndustriesOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const industriesMenuRef = useRef<HTMLDivElement>(null);
@@ -71,6 +74,15 @@ export function Header() {
         <div className="flex items-center gap-1">
           <button aria-label="Search products" onClick={openSearch} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50">
             <Search className="h-5 w-5" />
+          </button>
+          <button
+            aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+            aria-haspopup="dialog"
+            onClick={openCart}
+            className="relative grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50"
+          >
+            <ShoppingCart aria-hidden="true" className="h-5 w-5" />
+            {cartCount > 0 ? <span aria-hidden="true" className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-extrabold text-forest-950">{cartCount}</span> : null}
           </button>
           <Link to="/distribution" className="ml-2 hidden rounded-lg bg-forest-800 px-5 py-3 text-xs font-extrabold text-white hover:bg-forest-700 lg:inline-flex">Find a Distributor</Link>
           <button aria-label="Toggle menu" onClick={toggleMenu} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-forest-50 xl:hidden">

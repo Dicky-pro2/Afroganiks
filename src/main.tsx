@@ -12,9 +12,8 @@ import {
   CorporateProductsPage,
   IndustriesPage,
   IndustryPage,
-  InfoPage,
-  InsightPage,
   InsightsPage,
+  InfoPage,
   ManufacturingPage,
 } from "./pages/CorporatePages";
 import { ContactPage } from "./pages/ContactPage";
@@ -49,7 +48,6 @@ const router = createBrowserRouter([
       { path: "/partnerships", element: <InfoPage kind="partnerships" /> },
       { path: "/careers", element: <InfoPage kind="careers" /> },
       { path: "/insights", element: <InsightsPage /> },
-      { path: "/insights/:slug", element: <InsightPage /> },
       { path: "/contact", element: <ContactPage /> },
       { path: "/admin", element: <AdminPage /> },
       { path: "*", element: <NotFoundPage /> },
